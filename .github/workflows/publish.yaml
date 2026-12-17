@@ -40,6 +40,7 @@ jobs:
         with:
           cache: "pnpm"
           node-version-file: .nvmrc
+          check-latest: true
           registry-url: "https://registry.npmjs.org"
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
