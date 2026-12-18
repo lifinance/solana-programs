@@ -19,9 +19,9 @@
   "typings": "./dist/_types/index.d.ts",
   "scripts": {
     "build": "pnpm clean && pnpm build:cjs && pnpm build:esm && pnpm build:types && oxlint --fix && oxfmt",
-    "build:cjs": "tsc --project ./tsconfig.build.json --module commonjs --outDir ./dist/_cjs --removeComments --verbatimModuleSyntax false && printf '{\"type\":\"commonjs\"}' > ./dist/_cjs/package.json  && oxlint --fix && oxfmt",
-    "build:esm": "tsc --project ./tsconfig.build.json --module es2020 --outDir ./dist/_esm && printf '{\"type\": \"module\",\"sideEffects\":false}' > ./dist/_esm/package.json && oxlint --fix && oxfmt",
-    "build:types": "tsc --project ./tsconfig.build.json --module esnext --declarationDir ./dist/_types --emitDeclarationOnly --declaration --declarationMap && oxlint --fix && oxfmt",
+    "build:cjs": "tsrs --project ./tsconfig.build.json --module commonjs --outDir ./dist/_cjs --removeComments --verbatimModuleSyntax false && printf '{\"type\":\"commonjs\"}' > ./dist/_cjs/package.json  && oxlint --fix && oxfmt",
+    "build:esm": "tsrs --project ./tsconfig.build.json --module es2020 --outDir ./dist/_esm && printf '{\"type\": \"module\",\"sideEffects\":false}' > ./dist/_esm/package.json && oxlint --fix && oxfmt",
+    "build:types": "tsrs --project ./tsconfig.build.json --module esnext --declarationDir ./dist/_types --emitDeclarationOnly --declaration --declarationMap && oxlint --fix && oxfmt",
     "clean": "rm -rf dist tsconfig.tsbuildinfo tsconfig.build.tsbuildinfo",
     "test": "vitest",
     "test:affected": "vitest run --since-last-run",
@@ -44,7 +44,7 @@
     "oxfmt": "^0.76.0",
     "oxlint": "^1.91.0",
     "standard-version": "^9.5.0",
-    "typescript": "5.5.4",
+    "tsrs": "7.1.0-rc.1",
     "vite": "^8.3.6",
     "vitest": "^5.1.0"
   },

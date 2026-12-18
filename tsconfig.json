@@ -5,10 +5,10 @@
     "lib": [
       "ES2022" // By using ES2022 we get access to the .cause property on Error instances.
     ],
+    "types": ["node"],
     "moduleResolution": "NodeNext",
     "declaration": true /* Generates corresponding '.d.ts' file. */,
     "outDir": "dist" /* Redirect output structure to the directory. */,
-    "baseUrl": "./",
     "rootDir": "./",
     "composite": true,
     "noEmitOnError": false,
@@ -26,8 +26,6 @@
     "allowJs": false,
     "checkJs": false,
     // Interop constraints
-    "esModuleInterop": false,
-    "allowSyntheticDefaultImports": false,
     "forceConsistentCasingInFileNames": true,
     "verbatimModuleSyntax": true,
     // Language and environment
